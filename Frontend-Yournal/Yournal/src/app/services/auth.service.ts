@@ -50,7 +50,7 @@ export class AuthService {
   private saveTokens(tokens: any) {
   
 
-  // Busca el token sin importar cómo lo haya nombrado el DTO de Spring Boot
+  
   const access = tokens?.token || tokens?.accessToken || tokens?.access_token || tokens?.jwt;
   const refresh = tokens?.refreshToken || tokens?.refresh_token;
 

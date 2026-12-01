@@ -66,12 +66,13 @@ public class TradesService {
     int netPnl = thirtyDaysTrades.stream().mapToInt(Trade::getPnl).sum();
     long winCount = thirtyDaysTrades.stream().filter(t->t.getResult().equalsIgnoreCase("Win")).count();
     long lossCount = thirtyDaysTrades.stream().filter(t->t.getResult().equalsIgnoreCase("Loss")).count();
-    double winRate = (double) winCount/thirtyDaysTrades.size() * 100;
+    long breakEvens = thirtyDaysTrades.size()-(winCount + lossCount);
+    double winRate = (double) winCount/(thirtyDaysTrades.size()-breakEvens) * 100;
     double winsPnl = thirtyDaysTrades.stream().filter(t->"Win".equals(t.getResult())).mapToDouble(Trade::getPnl).sum();
     double lossesPnl = thirtyDaysTrades.stream().filter(t->"Loss".equals(t.getResult())).mapToDouble(Trade::getPnl).sum();
     double avgWin = winsPnl/winCount;
     double avgLoss = lossesPnl/lossCount;
-    long breakEvens = thirtyDaysTrades.size()-(winCount + lossCount);
+    
 
 
     DashboardDTO metrics = new DashboardDTO(netPnl, winRate, winCount, lossCount, avgWin, avgLoss, breakEvens);

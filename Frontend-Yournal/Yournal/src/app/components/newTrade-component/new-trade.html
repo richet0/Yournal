@@ -1,4 +1,17 @@
-  
+  <header class="navbar">
+  <div class="navbar-container">
+    <a class="brand" (click)="goToHome()">
+      <span class="brand-bold">YOUR</span><span class="brand-light">NAL</span>
+    </a>
+
+    <nav class="nav-actions">
+     
+      <button type="button" class="btn-logout" (click)="logout()">
+        Logout
+      </button>
+    </nav>
+  </div>
+</header>
 <form [formGroup]="newTradeForm" (ngSubmit)="onSubmit()" class="mt-40 max-w-sm mx-auto">
   
   <div class="mb-5">

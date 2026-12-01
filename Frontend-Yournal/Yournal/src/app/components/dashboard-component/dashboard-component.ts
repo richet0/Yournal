@@ -6,6 +6,9 @@ import { Trade } from '../../data/trade.model';
 import { RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, map, of } from 'rxjs';
+import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+
 
 @Component({
   imports: [DecimalPipe, CommonModule, RouterLink],
@@ -14,6 +17,8 @@ import { catchError, map, of } from 'rxjs';
   templateUrl: './dashboard-component.html',
 })
 export class DashboardComponent {
+  private authService = inject(AuthService); 
+  private router = inject(Router);
   private platformId = inject(PLATFORM_ID);
   private tradeService = inject(TradeService);
 
@@ -39,7 +44,18 @@ export class DashboardComponent {
       : of([] as Trade[]),
     { initialValue: [] as Trade[] }
   );
-
+  goToRegister(): void {
+    this.router.navigate(['/register']);
+  }
+  logout():void{
+    this.authService.logout();
+  }
+  goToHome(): void {
+    this.router.navigate(['/']);
+  }
+  goToNewTrade():void {
+    this.router.navigate(['/newTrade']);
+  }
   metricsSignal = toSignal(
     isPlatformBrowser(this.platformId)
       ? this.tradeService.getDashboardMetrics().pipe(

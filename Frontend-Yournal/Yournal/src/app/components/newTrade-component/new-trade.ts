@@ -3,6 +3,9 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder,FormGroup,ReactiveFormsModule,Validators } from '@angular/forms';
 import { TradeService } from '../../services/trade.service';
 import { Trade } from '../../data/trade.model';
+import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+
 
 
 @Component({
@@ -12,7 +15,8 @@ import { Trade } from '../../data/trade.model';
   templateUrl: './new-trade.html',
 })
 export class NewTrade {
-
+  private authService = inject(AuthService);
+  private router = inject(Router);
   private formBuilder = inject(FormBuilder);
   private TradeService = inject(TradeService);
 
@@ -21,7 +25,12 @@ export class NewTrade {
     {result: 'Loss'},
     {result: 'Break even'}
   ]
-
+   goToHome(): void {
+    this.router.navigate(['/']);
+  }
+  logout():void{
+    this.authService.logout();
+  }
   newTradeForm: FormGroup = this.formBuilder.group({
     date:['',Validators.required],
     pnl:[0,Validators.required],
@@ -32,9 +41,16 @@ export class NewTrade {
     if(this.newTradeForm.valid){
       const newTrade = this.newTradeForm.value;
 
+     if(newTrade.result === 'Break even'){
+        newTrade.pnl = 0
+     }
+     if(newTrade.result === 'Loss'){
+        newTrade.pnl = -Math.abs(Number(newTrade.pnl));
+     }
+
       this.TradeService.newTrade(newTrade).subscribe({
         next: (backendResponse)=>{
-          console.log(backendResponse)
+          
           this.newTradeForm.reset();
         },
         error :(err) => console.error(err)
