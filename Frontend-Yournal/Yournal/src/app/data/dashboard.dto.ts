@@ -1,5 +1,6 @@
 
 export interface DashboardDTO {
+  
   totalPnl: number;
   winRate: number;
   wins: number;
@@ -7,4 +8,5 @@ export interface DashboardDTO {
   avgWin: number;
   avgLoss: number;
   breakEvens:number;
+  trades: [],
 }

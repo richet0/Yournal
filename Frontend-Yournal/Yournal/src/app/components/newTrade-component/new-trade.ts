@@ -2,7 +2,7 @@ import { Component,inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder,FormGroup,ReactiveFormsModule,Validators } from '@angular/forms';
 import { TradeService } from '../../services/trade.service';
-import { Trade } from '../../data/trade.model';
+
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
@@ -31,16 +31,20 @@ export class NewTrade {
   logout():void{
     this.authService.logout();
   }
+  gotoDashboard():void{
+    this.router.navigate(['/dashboard'])
+  }
   newTradeForm: FormGroup = this.formBuilder.group({
-    date:['',Validators.required],
+    date:[''],
     pnl:[0,Validators.required],
     urlImage:['',Validators.required],
-    result:['',Validators.required]
+    result:['',Validators.required],
+    comentary:['',Validators.required]
   })
   onSubmit(){
     if(this.newTradeForm.valid){
       const newTrade = this.newTradeForm.value;
-
+      newTrade.date = new Date().toLocaleDateString('en-CA')
      if(newTrade.result === 'Break even'){
         newTrade.pnl = 0
      }
@@ -52,10 +56,13 @@ export class NewTrade {
         next: (backendResponse)=>{
           
           this.newTradeForm.reset();
+           this.gotoDashboard()
         },
         error :(err) => console.error(err)
       });
     }
+
+   
   }
 
 }

@@ -5,6 +5,7 @@ import { DashboardComponent } from './components/dashboard-component/dashboard-c
 import { LoginComponent } from './components/login-component/login-component';
 import { RegisterComponent } from './components/register-component/register-component';
 import { authGuard } from './guards/auth.guard';
+import { ViewTradeComponent } from './components/view-trade-component/view-trade-component';
 
 
 export const routes: Routes = [
@@ -12,6 +13,12 @@ export const routes: Routes = [
     path: '',
     redirectTo: 'home',
     pathMatch: 'full'
+  },
+  {
+    path:'viewTrade/:id',
+    component:ViewTradeComponent,
+    canActivate:[authGuard]
+    
   },
   {
     path: 'home',

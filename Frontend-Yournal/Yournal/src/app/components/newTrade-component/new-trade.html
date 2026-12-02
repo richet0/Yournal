@@ -14,17 +14,7 @@
 </header>
 <form [formGroup]="newTradeForm" (ngSubmit)="onSubmit()" class="mt-40 max-w-sm mx-auto">
   
-  <div class="mb-5">
-    <label for="date" class="block mb-2.5 text-sm font-medium text-heading">Date</label>
-    <input 
-      type="date" 
-      id="date" 
-      formControlName="date" 
-      class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" 
-      required 
-    />
-  </div>
-
+  
  
   <div class="mb-5">
     <label for="pnl" class="block mb-2.5 text-sm font-medium text-heading">PnL</label>
@@ -67,6 +57,16 @@
         <option [value]="item.result">{{ item.result }}</option>
       }
     </select>
+  </div>
+
+  <div class="mb-5">
+    <label for="comentary" class="block mb-2.5 text-sm font-medium text-heading">Comentary</label>
+    <textarea 
+      id="comentary" 
+      rows="3"
+      formControlName="comentary" 
+      class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" 
+      placeholder="Write your trade notes or commentary here..."></textarea>
   </div>
 
 

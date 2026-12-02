@@ -1,5 +1,9 @@
 package com.yournal.yournal.DTO;
 
+import java.util.List;
+
+import com.yournal.yournal.Models.Trade;
+
 public class DashboardDTO {
 
 
@@ -10,8 +14,12 @@ private long losses;
 private double avgWin;
 private double avgLoss;
 private long breakEvens;
+List<Trade>trades;
 
-public DashboardDTO(int totalPnl, double winRate, long wins, long losses,double avgWin, double avgLoss, long breakEvens){
+
+
+
+public DashboardDTO(int totalPnl, double winRate, long wins, long losses,double avgWin, double avgLoss, long breakEvens,List<Trade>trades){
     this.totalPnl=totalPnl;
     this.winRate=winRate;
     this.wins=wins;
@@ -19,8 +27,17 @@ public DashboardDTO(int totalPnl, double winRate, long wins, long losses,double 
     this.avgWin=avgWin;
     this.avgLoss=avgLoss;
     this.breakEvens=breakEvens;
+    this.trades=trades;
 }
 
+public List<Trade> getTrades() {
+    return trades;
+}
+
+
+public void setTrades(List<Trade> trades) {
+    this.trades = trades;
+}
 
 public long getBreakEvens() {
     return breakEvens;

@@ -1,0 +1,76 @@
+<header class="navbar">
+  <div class="navbar-container">
+    <a class="brand" (click)="goToHome()">
+      <span class="brand-bold">YOUR</span><span class="brand-light">NAL</span>
+    </a>
+
+    <nav class="nav-actions">
+     
+      <button type="button" class="btn-dashboard" (click)="gotoDashboard()">
+        Dashboard
+      </button>
+    </nav>
+  </div>
+</header>
+
+
+<div class="view-trade-container">
+  @if (trade(); as t) {
+    <div class="trade-detail-card">
+      
+      <header class="trade-header">
+        <div class="header-left">
+          <span class="trade-date">{{ t.date | date:'dd/MM/yyyy' }}</span>
+          <span
+            class="result-badge"
+            [class.positive]="t.pnl > 0"
+            [class.negative]="t.pnl < 0"
+            [class.neutral]="t.pnl === 0"
+          >
+            {{ t.result || (t.pnl > 0 ? 'Win' : (t.pnl < 0 ? 'Loss' : 'Break Even')) }}
+          </span>
+        </div>
+
+      
+      </header>
+
+   
+      <section class="pnl-hero">
+        <span class="pnl-label">Result (PnL)</span>
+        <div
+          class="pnl-amount"
+          [class.positive]="t.pnl > 0"
+          [class.negative]="t.pnl < 0"
+          [class.neutral]="t.pnl === 0"
+        >
+          @if (t.pnl < 0) {
+            -${{ (t.pnl * -1) | number:'1.2-2' }}
+          } @else {
+            +${{ t.pnl | number:'1.2-2' }}
+          }
+        </div>
+      </section>
+
+     
+      <section class="trade-notes">
+        <h3>Comments</h3>
+        <p>{{ t.comentary || 'No comments for this trade.' }}</p>
+      </section>
+
+     
+      @if (t.imageUrl) {
+        <section class="trade-image-section">
+          <h3>Chart Image</h3>
+          <div class="image-wrapper">
+            <img [src]="t.imageUrl" alt="Trade screenshot" />
+          </div>
+        </section>
+      }
+    </div>
+  } @else {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading trade details...</p>
+    </div>
+  }
+</div>

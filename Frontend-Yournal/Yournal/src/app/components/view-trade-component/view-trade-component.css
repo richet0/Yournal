@@ -1,0 +1,268 @@
+/* Contenedor principal ancho igual que el dashboard */
+.view-trade-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+  box-sizing: border-box;
+}
+
+/* Tarjeta principal blanca con borde fino y sombra suave */
+.trade-detail-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 2.25rem 2.5rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  color: #1e293b;
+}
+
+/* Cabecera */
+.trade-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.trade-date {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* Badges suaves iguales a los indicadores de Win % */
+.result-badge {
+  padding: 5px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.result-badge.positive {
+  background-color: #dcfce7;
+  color: #00a86b;
+}
+
+.result-badge.negative {
+  background-color: #fee2e2;
+  color: #ef4444;
+}
+
+.result-badge.neutral {
+  background-color: #f1f5f9;
+  color: #64748b;
+}
+
+/* Botón volver con el estilo azul claro del botón View */
+.btn-back {
+  background-color: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-back:hover {
+  background-color: #dbeafe;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+/* Bloque principal PnL en gris muy suave (como las filas de la tabla) */
+.pnl-hero {
+  margin: 2rem 0;
+  padding: 1.75rem 2rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pnl-label {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.pnl-amount {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.pnl-amount.positive {
+  color: #00b875;
+}
+
+.pnl-amount.negative {
+  color: #ef4444;
+}
+
+.pnl-amount.neutral {
+  color: #1e293b;
+}
+
+/* Comentarios */
+.trade-notes {
+  margin-bottom: 2rem;
+}
+
+.trade-notes h3,
+.trade-image-section h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #1e293b;
+  margin-bottom: 0.85rem;
+}
+
+.trade-notes p {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.35rem 1.5rem;
+  color: #334155;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  white-space: pre-line;
+  margin: 0;
+}
+
+/* Imagen del gráfico */
+.image-wrapper {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+}
+
+.image-wrapper img {
+  width: 100%;
+  max-height: 680px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 1rem;
+  color: #64748b;
+  gap: 1rem;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+@media (max-width: 768px) {
+  .view-trade-container {
+    padding: 0 1rem;
+    margin: 1.25rem auto;
+  }
+
+  .trade-detail-card {
+    padding: 1.5rem;
+  }
+
+  .pnl-amount {
+    font-size: 1.9rem;
+  }
+}
+
+.navbar {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #f1f5f9;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+
+
+
+
+.btn-dashboard {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-dashboard:hover {
+ transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);;
+}
+
+.brand {
+  font-size: 1.45rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+}
+
+.brand-bold {
+  font-weight: 800;
+  color: #1e3a8a;
+}
+
+.brand-light {
+  font-weight: 400;
+  color: #2563eb;
+}

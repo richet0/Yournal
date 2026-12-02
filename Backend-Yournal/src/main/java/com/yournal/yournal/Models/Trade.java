@@ -27,19 +27,30 @@ public class Trade {
     private int pnl;
     private String urlImage;
     private String result;
+    private String comentary;
 
+ 
     @ManyToOne (fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable=false)
     @JsonIgnore 
     private User user;
 
-    public Trade(Long id, LocalDate date, int pnl, String urlImage, String result,User user){
+    public Trade(Long id, LocalDate date, int pnl, String urlImage, String result,User user,String comentary){
         this.id=id;
         this.date=date;
         this.pnl=pnl;
         this.urlImage=urlImage;
         this.result=result;
         this.user=user;
+        this.comentary=comentary;
+    }
+    
+    public String getComentary() {
+        return comentary;
+    }
+
+    public void setComentary(String comentary) {
+        this.comentary = comentary;
     }
 
     public User getUser() {

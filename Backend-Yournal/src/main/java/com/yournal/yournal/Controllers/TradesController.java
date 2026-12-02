@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.yournal.yournal.DTO.DashboardDTO;
 import com.yournal.yournal.Models.Trade;
@@ -37,27 +38,31 @@ public class TradesController {
    }
 
 
-   @PostMapping("/edit/{id}")
-   public ResponseEntity<Trade>editTrade(@PathVariable  Long id,@RequestBody  Trade trade){
-    Trade newTrade = tradesService.editTrade(id, trade);
-     return ResponseEntity.status(HttpStatus.CREATED).body(newTrade);
-   }
+  
    @PostMapping("/delete/{id}")
-   public ResponseEntity<Void>deleteTrade(@PathVariable  Long id){
+   public ResponseEntity<Void>deleteTrade(@PathVariable Long id){
     tradesService.deleteTrade(id);
     return ResponseEntity.noContent().build();
    }
 
    @GetMapping("/metrics")
-   public ResponseEntity<DashboardDTO>metricsThirtyDays(){
-    DashboardDTO metrics = tradesService.get30DaysMetrics();
+   public ResponseEntity<DashboardDTO>metricsThirtyDays(@RequestParam(defaultValue = "false") boolean date ){
+    DashboardDTO metrics = tradesService.getMetrics(date);
     return ResponseEntity.ok(metrics);
    }
+
    @GetMapping("/trades")
    public ResponseEntity<List<Trade>>getUserTrades(){
     List<Trade> userTrades = tradesService.getUserTrades();
     return ResponseEntity.ok(userTrades);
    }
+   @PostMapping("/getTrade/{id}")
+   public ResponseEntity<Trade>getTrade(@PathVariable Long id){
+    Trade trade = tradesService.getTrade(id);
+    return ResponseEntity.ok(trade);
+   }
+
+   
    
    
    

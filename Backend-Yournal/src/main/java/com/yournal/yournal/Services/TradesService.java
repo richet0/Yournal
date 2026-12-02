@@ -36,49 +36,64 @@ public class TradesService {
        return tradesRepository.save(trade);
     }
 
-    public Trade editTrade(Long id, Trade trade){
-       Optional <Trade> editedTrade = tradesRepository.findById(id);
 
-        Trade newTrade = editedTrade.get();
-
-        newTrade.setPnl(trade.getPnl());;
-        newTrade.setDate(trade.getDate());
-        newTrade.setPnl(trade.getPnl());
-        newTrade.setUrlImage(trade.getUrlImage());
-    
-        return tradesRepository.save(newTrade);
-      
-    }
 
     public void deleteTrade(Long id){
        tradesRepository.deleteById(id);
         
     }
 
-    public DashboardDTO get30DaysMetrics(){
+    public DashboardDTO getMetrics(boolean date){
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
          User user = userRepository.findByUsername(username)
             .orElseThrow(() -> new UsernameNotFoundException("User not found: "));
+        int netPnl =0;
+        long winCount =0l;
+        long lossCount=0l;
+        long breakEvens=0l;
+        double winRate=0.0;
+        double winsPnl=0.0;
+        double lossesPnl=0.0;
+        double avgWin=0.0;
+        double avgLoss=0.0;
+        List<Trade> dateTrades;
+            
+     
+    if(date==true){
     LocalDate thirtyDays = LocalDate.now().minusDays(30);
 
-    List<Trade> thirtyDaysTrades = tradesRepository.findByUserAndDateAfter(user, thirtyDays);
+        List<Trade> thirtyDaysTrades = tradesRepository.findByUserAndDateAfter(user, thirtyDays);
 
-    int netPnl = thirtyDaysTrades.stream().mapToInt(Trade::getPnl).sum();
-    long winCount = thirtyDaysTrades.stream().filter(t->t.getResult().equalsIgnoreCase("Win")).count();
-    long lossCount = thirtyDaysTrades.stream().filter(t->t.getResult().equalsIgnoreCase("Loss")).count();
-    long breakEvens = thirtyDaysTrades.size()-(winCount + lossCount);
-    double winRate = (double) winCount/(thirtyDaysTrades.size()-breakEvens) * 100;
-    double winsPnl = thirtyDaysTrades.stream().filter(t->"Win".equals(t.getResult())).mapToDouble(Trade::getPnl).sum();
-    double lossesPnl = thirtyDaysTrades.stream().filter(t->"Loss".equals(t.getResult())).mapToDouble(Trade::getPnl).sum();
-    double avgWin = winsPnl/winCount;
-    double avgLoss = lossesPnl/lossCount;
-    
+         netPnl = thirtyDaysTrades.stream().mapToInt(Trade::getPnl).sum();
+         winCount = thirtyDaysTrades.stream().filter(t->t.getResult().equalsIgnoreCase("Win")).count();
+         lossCount= thirtyDaysTrades.stream().filter(t->t.getResult().equalsIgnoreCase("Loss")).count();
+         breakEvens = thirtyDaysTrades.size()-(winCount + lossCount);
+         winRate = (double) winCount/(thirtyDaysTrades.size()-breakEvens) * 100;
+         winsPnl = thirtyDaysTrades.stream().filter(t->"Win".equals(t.getResult())).mapToDouble(Trade::getPnl).sum();
+         lossesPnl = thirtyDaysTrades.stream().filter(t->"Loss".equals(t.getResult())).mapToDouble(Trade::getPnl).sum();
+         avgWin = winsPnl/winCount;
+         avgLoss = lossesPnl/lossCount;
+         dateTrades=thirtyDaysTrades;
+        
+    }else{
 
-
-    DashboardDTO metrics = new DashboardDTO(netPnl, winRate, winCount, lossCount, avgWin, avgLoss, breakEvens);
-    return metrics;
-
-
+        List<Trade>trades = tradesRepository.findByUser(user);
+         netPnl = trades.stream().mapToInt(Trade::getPnl).sum();
+         winCount = trades.stream().filter(t->t.getResult().equalsIgnoreCase("Win")).count();
+         lossCount= trades.stream().filter(t->t.getResult().equalsIgnoreCase("Loss")).count();
+         breakEvens = trades.size()-(winCount + lossCount);
+         winRate = (double) winCount/(trades.size()-breakEvens) * 100;
+         winsPnl = trades.stream().filter(t->"Win".equals(t.getResult())).mapToDouble(Trade::getPnl).sum();
+         lossesPnl = trades.stream().filter(t->"Loss".equals(t.getResult())).mapToDouble(Trade::getPnl).sum();
+         avgWin = winsPnl/winCount;
+         avgLoss = lossesPnl/lossCount;
+         dateTrades=trades;
+         
+            
+    }
+                
+        DashboardDTO metrics = new DashboardDTO(netPnl, winRate, winCount, lossCount, avgWin, avgLoss, breakEvens,dateTrades);
+        return metrics;
     }
 
     public List<Trade> getUserTrades(){
@@ -90,6 +105,10 @@ public class TradesService {
             
        return allUserTrades;
 
+    }
+    public Trade getTrade (Long id){
+        Optional<Trade>trade = tradesRepository.findById(id);
+        return trade.get();
     }
 
 }

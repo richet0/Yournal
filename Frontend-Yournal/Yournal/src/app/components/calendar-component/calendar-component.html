@@ -1,0 +1,59 @@
+<section class="summary-card calendar-card">
+  <div class="calendar-header">
+    <h2 class="summary-title">P&L CALENDAR</h2>
+
+    <div class="calendar-nav">
+      <button type="button" class="arrow-btn" (click)="prevMonth()" title="Previous month">
+        ‹
+      </button>
+      <span class="calendar-month-label">
+        {{ calendarDate() | date:'MMMM yyyy' }}
+      </span>
+      <button type="button" class="arrow-btn" (click)="nextMonth()" title="Next month">
+        ›
+      </button>
+    </div>
+  </div>
+
+  <div class="calendar-grid-wrapper">
+    <div class="calendar-weekdays">
+      <span>Mon</span>
+      <span>Tue</span>
+      <span>Wed</span>
+      <span>Thu</span>
+      <span>Fri</span>
+      <span>Sat</span>
+      <span>Sun</span>
+    </div>
+
+    <div class="calendar-days">
+      @for (cell of calendarDays(); track $index) {
+        @if (cell.day === null) {
+          <div class="calendar-cell empty"></div>
+        } @else {
+          <div
+            class="calendar-cell"
+            [class.day-win]="cell.count > 0 && cell.pnl > 0"
+            [class.day-loss]="cell.count > 0 && cell.pnl < 0"
+            [class.day-be]="cell.count > 0 && cell.pnl === 0"
+          >
+            <span class="day-number">{{ cell.day }}</span>
+
+            @if (cell.count > 0) {
+              <span class="day-pnl">
+                @if (cell.pnl < 0) {
+                  -${{ (cell.pnl * -1) | number:'1.0-2' }}
+                } @else {
+                  ${{ cell.pnl | number:'1.0-2' }}
+                }
+              </span>
+              <span class="day-trades">
+                {{ cell.count }} {{ cell.count === 1 ? 'trade' : 'trades' }}
+              </span>
+            }
+          </div>
+        }
+      }
+    </div>
+  </div>
+</section>

@@ -4,14 +4,15 @@ import { CommonModule, DecimalPipe, isPlatformBrowser } from '@angular/common';
 import { DashboardDTO } from '../../data/dashboard.dto';
 import { Trade } from '../../data/trade.model';
 import { RouterLink } from '@angular/router';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { catchError, map, of } from 'rxjs';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { catchError, combineLatest, map, of,switchMap } from 'rxjs';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import {CalendarComponent} from '../calendar-component/calendar-component'
 
 
 @Component({
-  imports: [DecimalPipe, CommonModule, RouterLink],
+  imports: [DecimalPipe, CommonModule, RouterLink,CalendarComponent],
   selector: 'app-dashboard-component',
   styleUrl: './dashboard-component.css',
   templateUrl: './dashboard-component.html',
@@ -21,8 +22,9 @@ export class DashboardComponent {
   private router = inject(Router);
   private platformId = inject(PLATFORM_ID);
   private tradeService = inject(TradeService);
-
+ 
   private defaultMetrics: DashboardDTO = {
+
     totalPnl: 0,
     winRate: 0,
     wins: 0,
@@ -30,20 +32,10 @@ export class DashboardComponent {
     avgWin: 0,
     avgLoss: 0,
     breakEvens: 0,
+    trades: []
   };
 
-  trades = toSignal(
-    isPlatformBrowser(this.platformId)
-      ? this.tradeService.getUserTrades().pipe(
-          map((data) => (Array.isArray(data) ? data : [])),
-          catchError((err) => {
-            console.error('Error cargando trades:', err);
-            return of([] as Trade[]);
-          })
-        )
-      : of([] as Trade[]),
-    { initialValue: [] as Trade[] }
-  );
+
   goToRegister(): void {
     this.router.navigate(['/register']);
   }
@@ -56,26 +48,39 @@ export class DashboardComponent {
   goToNewTrade():void {
     this.router.navigate(['/newTrade']);
   }
+
+  date = signal(false);
+  
   metricsSignal = toSignal(
-    isPlatformBrowser(this.platformId)
-      ? this.tradeService.getDashboardMetrics().pipe(
-          map((data) => ({
-            totalPnl: Number.isFinite(data?.totalPnl) ? data.totalPnl : 0,
-            winRate: Number.isFinite(data?.winRate) ? data.winRate : 0,
-            wins: Number.isFinite(data?.wins) ? data.wins : 0,
-            losses: Number.isFinite(data?.losses) ? data.losses : 0,
-            avgWin: Number.isFinite(data?.avgWin) ? data.avgWin : 0,
-            avgLoss: Number.isFinite(data?.avgLoss) ? data.avgLoss : 0,
-            breakEvens: Number.isFinite(data?.breakEvens) ? data.breakEvens : 0,
-          })),
-          catchError((err) => {
-            console.error('Error cargando métricas:', err);
-            return of(this.defaultMetrics);
-          })
-        )
-      : of(this.defaultMetrics),
-    { initialValue: this.defaultMetrics }
-  );
+      isPlatformBrowser(this.platformId)
+      ?combineLatest([
+        toObservable(this.date),
+        toObservable(this.tradeService.tradesUpdated)
+      ])
+        .pipe(
+            switchMap(([isThirtyDays]) =>
+              this.tradeService.getDashboardMetrics(isThirtyDays).pipe(
+                map((data) => ({
+            
+                  totalPnl: Number.isFinite(data?.totalPnl) ? data.totalPnl : 0,
+                  winRate: Number.isFinite(data?.winRate) ? data.winRate : 0,
+                  wins: Number.isFinite(data?.wins) ? data.wins : 0,
+                  losses: Number.isFinite(data?.losses) ? data.losses : 0,
+                  avgWin: Number.isFinite(data?.avgWin) ? data.avgWin : 0,
+                  avgLoss: Number.isFinite(data?.avgLoss) ? data.avgLoss : 0,
+                  breakEvens: Number.isFinite(data?.breakEvens) ? data.breakEvens : 0,
+                  trades: Array.isArray(data?.trades) ? data.trades : [],
+                })),
+                catchError((err) => {
+                  console.error('Couldn´t load metrics', err);
+                  return of(this.defaultMetrics);
+                })
+              )
+            )
+          )
+        : of(this.defaultMetrics),
+      { initialValue: this.defaultMetrics }
+    );
 
   get metrics(): DashboardDTO {
     return this.metricsSignal();
@@ -86,13 +91,13 @@ export class DashboardComponent {
 
   paginatedTrades = computed(() => {
     const start = this.currentPage() * this.pageSize;
-    return this.trades().slice(start, start + this.pageSize);
+    return this.metricsSignal().trades.slice(start, start + this.pageSize);
   });
 
-  totalPages = computed(() => Math.ceil(this.trades().length / this.pageSize));
+  totalPages = computed(() => Math.ceil(this.metricsSignal().trades.length / this.pageSize));
   hasNextPage = computed(() => this.currentPage() + 1 < this.totalPages());
   hasPrevPage = computed(() => this.currentPage() > 0);
-
+  trades = computed(() => this.metricsSignal().trades ?? []);
   nextPage(): void {
     if (this.hasNextPage()) {
       this.currentPage.update((page) => page + 1);
@@ -103,5 +108,12 @@ export class DashboardComponent {
     if (this.hasPrevPage()) {
       this.currentPage.update((page) => page - 1);
     }
+  }
+  onDeleteTrade(id:number){
+    this.tradeService.deleteTrade(id).subscribe({
+      next : () =>{
+        this.date.set(this.date());
+      }
+    });
   }
 }

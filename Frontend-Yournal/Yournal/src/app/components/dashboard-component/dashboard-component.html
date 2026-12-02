@@ -15,6 +15,23 @@
   </div>
 </header>
 
+<div class="period-filter">
+  <button
+    type="button"
+    (click)="date.set(false)"
+    [class.active]="!date()">
+    All time
+  </button>
+
+  <span class="separator">|</span>
+
+  <button
+    type="button"
+    (click)="date.set(true)"
+    [class.active]="date()">
+    Last 30 days
+  </button>
+</div>
 
 <div class="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-4 p-6 bg-gray-50">
  
@@ -81,55 +98,76 @@
 </div>
 
 
+
 <div class="trades-table-card">
-  @if (trades().length === 0) {
+  @if (metricsSignal().trades.length === 0) {
     <div class="empty-state">
       <p>No trades registered yet</p>
-      <button routerLink="/newTrade" class="btn-new-trade">+ Registrar Trade</button>
+      <button routerLink="/newTrade" class="btn-new-trade">+ Register Trade</button>
     </div>
   } @else {
     <table class="trades-table">
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>PnL</th>
-          <th>Result</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (trade of paginatedTrades(); track trade.id ?? $index) {
-          <tr>
-            <td class="col-date">
-              {{ trade.date | date:'dd/MM/yyyy' }}
-            </td>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>PnL</th>
+      <th>Result</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (trade of paginatedTrades(); track trade.id ?? $index) {
+      <tr>
+        <td class="col-date">
+          {{ trade.date | date:'dd/MM/yyyy' }}
+        </td>
 
-            <td
-              class="col-pnl"
-              [class.positive]="trade.pnl > 0"
-              [class.negative]="trade.pnl < 0"
-              [class.neutral]="trade.pnl === 0"
+        <td
+          class="col-pnl"
+          [class.positive]="trade.pnl > 0"
+          [class.negative]="trade.pnl < 0"
+          [class.neutral]="trade.pnl === 0"
+        >
+          @if (trade.pnl < 0) {
+            -${{ (trade.pnl * -1) | number:'1.2-2' }}
+          } @else {
+            ${{ trade.pnl | number:'1.2-2' }}
+          }
+        </td>
+
+        <td
+          class="col-result"
+          [class.positive]="trade.pnl > 0"
+          [class.negative]="trade.pnl < 0"
+          [class.neutral]="trade.pnl === 0"
+        >
+          {{ trade.result || (trade.pnl > 0 ? 'Win' : (trade.pnl < 0 ? 'Loss' : 'Break Even')) }}
+        </td>
+
+        <td class="col-actions">
+          <button
+              type="button"
+              class="btn-delete"
+              (click)="onDeleteTrade(trade.id)"
             >
-              @if (trade.pnl < 0) {
-                -${{ (trade.pnl * -1) | number:'1.2-2' }}
-              } @else {
-                ${{ trade.pnl | number:'1.2-2' }}
-              }
-            </td>
-
-            <td
-              class="col-result"
-              [class.positive]="trade.pnl > 0"
-              [class.negative]="trade.pnl < 0"
-              [class.neutral]="trade.pnl === 0"
+              Delete
+            </button>
+        </td>
+         <td class="col-actions">
+          <button
+              type="button"
+              class="btn-view"
+              [routerLink]="['/viewTrade' , trade.id]"
             >
-              {{ trade.result || (trade.pnl > 0 ? 'Win' : (trade.pnl < 0 ? 'Loss' : 'Break Even')) }}
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
+              View
+            </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
 
-    @if (trades().length > pageSize) {
+    @if (metricsSignal().trades.length > pageSize) {
       <div class="pagination-footer">
         <span class="page-info">
           Página {{ currentPage() + 1 }} de {{ totalPages() }}
@@ -162,3 +200,6 @@
 
 
 </div>
+<app-calendar-component>
+  
+</app-calendar-component>
