@@ -35,6 +35,7 @@ public class User implements UserDetails{
 Integer id;
 @Column(nullable=false, unique=true)
 String username;
+@Column(nullable=false, unique=true)
 String email;
 String password;
 @Enumerated(EnumType.STRING)

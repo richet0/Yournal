@@ -1,4 +1,4 @@
-import { Component,inject } from '@angular/core';
+import { Component,inject, signal } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { FormBuilder,FormGroup,ReactiveFormsModule,Validators } from '@angular/forms';
 import {Router, RouterLink} from '@angular/router'
@@ -13,10 +13,13 @@ export class RegisterComponent {
   private fb = inject(FormBuilder);
   private router = inject(Router);
 
+  serverError = signal<string | null>(null);
+
+
   RegisterForm: FormGroup = this.fb.group({
     username:['', Validators.required],
     password:['',Validators.required],
-    email:['',Validators.required]
+    email:['',Validators.email]
   })
 
   onSubmit(){

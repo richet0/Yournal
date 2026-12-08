@@ -128,3 +128,22 @@
   font-size: 0.82rem;
   font-weight: 600;
 }
+
+.error-text {
+  display: block;
+  color: #dc2626;
+  font-size: 0.78rem;
+  margin-top: 0.35rem;
+  text-align: left;
+}
+
+.server-error-banner {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.875rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
+}

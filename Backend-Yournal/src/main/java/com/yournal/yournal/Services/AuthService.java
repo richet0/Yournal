@@ -57,7 +57,12 @@ public class AuthService {
 
    public AuthResponse register(RegisterRequest request) {
     try {
-       
+        if(userRepository.existsByUsername(request.getUsername())){
+        throw new IllegalArgumentException("Username already used");
+         }
+        if(userRepository.existsByEmail(request.getEmail())){
+            throw new IllegalArgumentException("Email already used");
+        }
         User user = User.builder()
                 .username(request.getUsername())
                 .email(request.getEmail())
