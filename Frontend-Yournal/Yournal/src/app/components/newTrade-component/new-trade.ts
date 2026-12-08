@@ -5,6 +5,7 @@ import { TradeService } from '../../services/trade.service';
 
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { Observable, of, switchMap } from 'rxjs';
 
 
 
@@ -37,10 +38,19 @@ export class NewTrade {
   newTradeForm: FormGroup = this.formBuilder.group({
     date:[''],
     pnl:[0,Validators.required],
-    urlImage:['',Validators.required],
     result:['',Validators.required],
+    urlImage:[''],
     comentary:['',Validators.required]
   })
+
+  selectedFile: File | null = null;
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      this.selectedFile = input.files[0];
+    }
+  }
+
   onSubmit(){
     if(this.newTradeForm.valid){
       const newTrade = this.newTradeForm.value;
@@ -51,18 +61,33 @@ export class NewTrade {
      if(newTrade.result === 'Loss'){
         newTrade.pnl = -Math.abs(Number(newTrade.pnl));
      }
+      
 
-      this.TradeService.newTrade(newTrade).subscribe({
-        next: (backendResponse)=>{
-          
-          this.newTradeForm.reset();
-           this.gotoDashboard()
-        },
-        error :(err) => console.error(err)
-      });
-    }
 
+     of(this.selectedFile).pipe(
+      switchMap((file) => (file ? this.TradeService.uploadTradeImage(file) : of(null))),
+      switchMap((imageUrl) => {
+        newTrade.urlImage = imageUrl;
+        return this.TradeService.newTrade(newTrade);
+      })
+    ).subscribe({
+      next: () => {
+        this.newTradeForm.reset();
+        this.selectedFile = null;
+        this.gotoDashboard();
+      },
+      error: (err) => console.error(err)
+    });
+
+
+     
+      
    
+    }
+    
+    }
   }
+   
+  
 
-}
+

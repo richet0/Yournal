@@ -58,11 +58,11 @@
       </section>
 
      
-      @if (t.imageUrl) {
+      @if (t.urlImage?.startsWith('http')) {
         <section class="trade-image-section">
           <h3>Chart Image</h3>
           <div class="image-wrapper">
-            <img [src]="t.imageUrl" alt="Trade screenshot" />
+            <img [src]="t.urlImage" alt="Trade screenshot" />
           </div>
         </section>
       }

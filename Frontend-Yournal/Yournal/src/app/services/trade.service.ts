@@ -34,5 +34,15 @@ export class TradeService{
     getTradeById(id: number):Observable<any>{
         return this.http.post<void>(`${this.apiUrl}trade/getTrade/${id}`, null);
     }
+
+    uploadTradeImage(image: File):Observable<string>{
+        const imageForm = new FormData();
+        imageForm.append('image', image);
+        
+        return this.http.post(`${this.apiUrl}image/save` , imageForm,{
+            responseType:'text'
+        })
+    }
+
 }
 

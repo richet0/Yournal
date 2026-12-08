@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -25,8 +26,12 @@ public class Trade {
 
     private LocalDate date;
     private int pnl;
+
+    @Column(length =1000)
     private String urlImage;
     private String result;
+
+    @Column(length = 2000)
     private String comentary;
 
  

@@ -28,7 +28,7 @@ export class RegisterComponent {
       
       this.authService.register(cretendials).subscribe({
          next: (backendResponse)=>{
-          console.log(backendResponse)
+          
           this.RegisterForm.reset();
           this.router.navigate(['/dashboard']);
         },

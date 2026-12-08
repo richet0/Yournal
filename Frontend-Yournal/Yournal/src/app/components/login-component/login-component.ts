@@ -25,7 +25,6 @@ export class LoginComponent {
      const cretendials = {username : this.LoginForm.value.username, password:this.LoginForm.value.password}
       this.authService.login(cretendials).subscribe({
          next: (backendResponse)=>{
-          console.log(backendResponse)
           this.LoginForm.reset();
           this.router.navigate(['/dashboard']);
         },
