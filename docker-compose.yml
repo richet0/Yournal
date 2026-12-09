@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: yournal-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-yournal}
+      POSTGRES_USER: ${DB_USER:-yournal_dev}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-dev_password_123}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-yournal_dev} -d ${DB_NAME:-yournal}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./Backend-Yournal
+    container_name: yournal-api
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-yournal}
+      SPRING_DATASOURCE_USERNAME: ${DB_USER:-yournal_dev}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-dev_password_123}
+      JWT_SECRET: ${JWT_SECRET:-W9E6Bu9K9NjUDxUz4Z1sJJucvM9mnTLta/MCv1tEORo349ZaeWdlEgVLHipjx2OMscgJgLMgwliEtlf6UpekvQ==}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      AWS_REGION: ${AWS_REGION}
+      AWS_S3_BUCKET: ${AWS_S3_BUCKET}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build: ./Frontend-Yournal/Yournal
+    container_name: yournal-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
