@@ -35,7 +35,11 @@ export class RegisterComponent {
           this.RegisterForm.reset();
           this.router.navigate(['/dashboard']);
         },
-        error :(err) => console.error(err)
+        error :(err) =>{ console.error(err)
+           const error = typeof err.error ==='string'
+          ? err.error : 'User or password incorrect'
+          this.serverError.set(error)
+        }
       })
 
     }

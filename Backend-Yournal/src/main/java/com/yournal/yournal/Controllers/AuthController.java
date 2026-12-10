@@ -8,12 +8,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.yournal.yournal.Auth.AuthResponse;
+
 import com.yournal.yournal.Auth.LoginRequest;
 import com.yournal.yournal.Auth.RegisterRequest;
 import com.yournal.yournal.DTO.AuthDTO.Auth;
 import com.yournal.yournal.DTO.AuthDTO.RefreshTokenRequest;
-import com.yournal.yournal.Repositories.UserRepository;
+
 import com.yournal.yournal.Services.AuthService;
 
 import lombok.RequiredArgsConstructor;
@@ -22,13 +22,17 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/auth")
 @RequiredArgsConstructor 
 public class AuthController {
-    private final UserRepository userRepository;
+   
     private final AuthService authService;
 
 @PostMapping("/login")
-public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest request){
+public ResponseEntity<?> login(@RequestBody LoginRequest request){
+    try{
+        return ResponseEntity.ok(authService.login(request));
+    }catch(IllegalArgumentException e){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+    }
     
-    return ResponseEntity.ok(authService.login(request));
 
 }
 

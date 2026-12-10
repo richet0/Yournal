@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { FormBuilder,FormGroup,ReactiveFormsModule,Validators } from '@angular/forms';
 import {Router, RouterLink} from '@angular/router'
@@ -15,6 +15,9 @@ export class LoginComponent {
   private fb = inject(FormBuilder);
   private router = inject(Router);
 
+
+  errorMessage = signal<string | null>(null);
+
   LoginForm: FormGroup = this.fb.group({
     username:['', Validators.required],
     password:['',Validators.required]
@@ -28,7 +31,15 @@ export class LoginComponent {
           this.LoginForm.reset();
           this.router.navigate(['/dashboard']);
         },
-        error :(err) => console.error(err)
+        error :(err) => {
+          console.error(err)
+        
+         const error = typeof err.error ==='string'
+          ? err.error : 'User or password incorrect'
+          this.errorMessage.set(error)
+
+          this.LoginForm.reset();
+        }
       })
 
     }

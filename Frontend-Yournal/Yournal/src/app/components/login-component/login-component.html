@@ -40,5 +40,10 @@
     <p class="signup-text">
       Don't have an account? <a routerLink="/register" class="blue-link">Sign up</a>
     </p>
+    @if (errorMessage()) {
+    <p class="text-red-500 text-sm mt-2">
+      {{ errorMessage() }}
+    </p>
+  }
   </div>
 </div>

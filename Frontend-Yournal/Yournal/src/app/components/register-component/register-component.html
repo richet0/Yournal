@@ -15,9 +15,7 @@
           <small class="error-text">
             @if (RegisterForm.get('username')?.hasError('required')) {
               Username is required.
-            } @else if (RegisterForm.get('username')?.hasError('minlength')) {
-              Username must be at least 3 characters.
-            }
+            } 
           </small>
         }
       </div>
