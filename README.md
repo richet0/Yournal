@@ -1,6 +1,6 @@
 # Yournal (Your + Journal)
 
-This is a trading yournal that provides traders the possibility to log all their trades into one app and analyze their own flaws and strengths. 
+This is a trading journal that provides traders the possibility to log all their trades into one app and analyze their own flaws and strengths. 
 In Yournal you have the possibility to see your winrate, pnl and executions with the chart images you provide and also see on the pnl calendar the days of the week you perform at your best for you to adapt your trading to what you find suits you best.
 
 ## Key Features
