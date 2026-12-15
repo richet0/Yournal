@@ -32,9 +32,4 @@ In Yournal you have the possibility to see your winrate, pnl and executions with
 * **5th step:** execute this command on the terminal "docker compose up -d --build"
 * **6th step:** open your browser and on http://localhost:4200 you have the app ready to function.
 
-## Demo
-I have deployed the app with a demo user everyone can use to test the app
 
- **Credentials:**
-* User: DEMOUSER
-* Password: DEMO1234
