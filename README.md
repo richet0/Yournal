@@ -34,9 +34,12 @@ In Yournal you have the possibility to see your winrate, pnl and executions with
 
 ## DEMO
  I have deployed the app and created a demo user for people to try the app\
+ \
  **Credentials**\
  User: DEMO \
- Password: Demo1234@
+ Password: Demo1234@\
+ \
+ Url: https://yournal.dev/
  
 
 
