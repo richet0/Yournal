@@ -12,7 +12,7 @@ export interface AuthResponse {
 export class AuthService {
   private http = inject(HttpClient);
   private router = inject(Router);
-  private apiUrl = 'http://localhost:8080/auth';
+  private apiUrl = '/auth';
 
   login(credentials: { username: string; password: string }) {
     return this.http.post<AuthResponse>(`${this.apiUrl}/login`, credentials).pipe(

@@ -1,4 +1,4 @@
-import { Component,inject } from '@angular/core';
+import { Component,inject ,signal} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder,FormGroup,ReactiveFormsModule,Validators } from '@angular/forms';
 import { TradeService } from '../../services/trade.service';
@@ -20,6 +20,9 @@ export class NewTrade {
   private router = inject(Router);
   private formBuilder = inject(FormBuilder);
   private TradeService = inject(TradeService);
+
+
+  isSubmiting = signal(false);
 
   tradeOutcome=[
     {result: 'Win'},
@@ -52,6 +55,14 @@ export class NewTrade {
   }
 
   onSubmit(){
+
+    if(this.isSubmiting()){
+      return;
+    }
+
+    this.isSubmiting.set(true);
+    
+
     if(this.newTradeForm.valid){
       const newTrade = this.newTradeForm.value;
       newTrade.date = new Date().toLocaleDateString('en-CA')
